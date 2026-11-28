@@ -14,6 +14,7 @@
     --red: #ff1838;
     --dark: #08080b;
     --white: #f5f3f1;
+    --gold: #f4a800;
 }
 
 * {
@@ -116,34 +117,26 @@ nav {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        90deg, #08080b 10%, transparent 80%
-    );
+    background: linear-gradient(90deg, #08080b 10%, transparent 80%);
     z-index: 2;
     pointer-events: none;
 }
 
 .hero-image {
     position: absolute;
-    right: 4%;
-    top: 12%;
-    width: 48%;
-    height: 80%;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 100%;
     object-fit: contain;
-    object-position: center;
+    object-position: bottom right;
     filter: drop-shadow(0 0 45px rgba(255,0,40,.25));
     animation: entrance 1.5s ease-out both;
 }
 
 @keyframes entrance {
-    from {
-        opacity: 0;
-        transform: translateX(100px) scale(.9);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-    }
+    from { opacity: 0; transform: translateX(100px) scale(.9); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 .hero-content {
@@ -162,7 +155,7 @@ nav {
 
 .hero h1 {
     font-family: Anton, Impact, sans-serif;
-    font-size: clamp(75px, 14vw, 175px);
+    font-size: clamp(65px, 12vw, 155px);
     line-height: .82;
     letter-spacing: -3px;
 }
@@ -173,7 +166,7 @@ nav {
 }
 
 .hero-description {
-    max-width: 400px;
+    max-width: 420px;
     font-size: 14px;
     color: #aaa;
     line-height: 1.8;
@@ -221,7 +214,7 @@ nav {
     z-index: 3;
 }
 
-/* MOVING TEXT */
+/* MARQUEE */
 
 .marquee {
     background: var(--red);
@@ -285,9 +278,7 @@ section:not(.hero) {
 
 .intro-visual {
     min-height: 350px;
-    background:
-        radial-gradient(circle at center,
-        #7d1028, #17080d 65%, #08080b);
+    background: radial-gradient(circle at center, #7d1028, #17080d 65%, #08080b);
     border: 1px solid #39202a;
     display: flex;
     justify-content: center;
@@ -297,30 +288,65 @@ section:not(.hero) {
 }
 
 .intro-visual::before {
-    content: "SPIDER";
+    content: "BENGALURU";
     position: absolute;
     font-family: Anton, sans-serif;
-    font-size: 90px;
-    color: #ffffff0a;
+    font-size: 55px;
+    color: #ffffff08;
+    letter-spacing: 2px;
 }
 
-.intro-visual img {
-    width: 85%;
+.intro-visual svg {
+    width: 90%;
     height: 350px;
-    object-fit: contain;
     filter: drop-shadow(0 0 30px #ff183866);
     transition: transform .5s;
 }
 
-.intro-visual:hover img {
-    transform: scale(1.08) rotate(-3deg);
+.intro-visual:hover svg {
+    transform: scale(1.06) rotate(-2deg);
+}
+
+/* CITY STATS */
+
+.city-stats {
+    background: #0c0c10;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    text-align: center;
+    border-top: 1px solid #2a1018;
+    border-bottom: 1px solid #2a1018;
+}
+
+.city-stat {
+    padding: 55px 30px;
+    border-right: 1px solid #2a1018;
+}
+
+.city-stat:last-child {
+    border-right: none;
+}
+
+.city-stat h3 {
+    font-family: Anton, sans-serif;
+    font-size: clamp(40px, 7vw, 80px);
+    color: var(--red);
+    line-height: 1;
+}
+
+.city-stat p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #666;
+    margin-top: 10px;
+    text-transform: uppercase;
 }
 
 /* WANTED */
 
 .wanted {
-    background:
-        linear-gradient(180deg, #08080b, #17070d);
+    background: linear-gradient(180deg, #08080b, #17070d);
     text-align: center;
 }
 
@@ -329,9 +355,7 @@ section:not(.hero) {
     margin: 55px auto 0;
     padding: 35px;
     border: 1px solid #65202b;
-    background:
-        linear-gradient(135deg,
-        #231116, #0d0b10 70%);
+    background: linear-gradient(135deg, #231116, #0d0b10 70%);
     box-shadow: 0 0 80px #ff183811;
     position: relative;
     overflow: hidden;
@@ -362,12 +386,21 @@ section:not(.hero) {
     text-shadow: 0 0 35px #ff183844;
 }
 
-.wanted-photo {
+.wanted-photo-wrap {
     width: 100%;
     max-height: 430px;
-    object-fit: contain;
     background: #08080b;
     border: 1px solid #49212b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.wanted-photo-wrap svg {
+    max-height: 380px;
+    width: auto;
 }
 
 .wanted-name {
@@ -396,9 +429,7 @@ section:not(.hero) {
 
 .trailer {
     text-align: center;
-    background:
-        radial-gradient(ellipse at center,
-        #35101c, #08080b 70%);
+    background: radial-gradient(ellipse at center, #35101c, #08080b 70%);
 }
 
 .trailer-box {
@@ -406,13 +437,21 @@ section:not(.hero) {
     height: 420px;
     margin: 45px auto 0;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    background:
-        linear-gradient(#0007, #0009),
-        url("spiderman.jpg") center 35% / cover;
     border: 1px solid #63212d;
     position: relative;
+    overflow: hidden;
+    background: #0d070a;
+}
+
+.trailer-box .city-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .5;
 }
 
 .play-button {
@@ -426,6 +465,8 @@ section:not(.hero) {
     cursor: pointer;
     transition: .3s;
     box-shadow: 0 0 40px #ff183866;
+    position: relative;
+    z-index: 2;
 }
 
 .play-button:hover {
@@ -455,9 +496,7 @@ footer h2 {
     letter-spacing: 4px;
 }
 
-footer span {
-    color: var(--red);
-}
+footer span { color: var(--red); }
 
 footer p {
     font-size: 10px;
@@ -482,47 +521,26 @@ footer p {
 /* MOBILE */
 
 @media(max-width: 700px) {
-    nav {
-        padding: 20px;
-    }
-
-    .nav-links {
-        gap: 12px;
-        font-size: 9px;
-    }
-
-    .hero {
-        padding: 140px 7% 80px;
-    }
+    nav { padding: 20px; }
+    .nav-links { gap: 12px; font-size: 9px; }
+    .hero { padding: 140px 7% 80px; }
 
     .hero-image {
-        width: 80%;
-        height: 50%;
-        top: 10%;
-        right: -15%;
-        opacity: .45;
+        width: 95%;
+        height: 55%;
+        bottom: 0;
+        right: -10%;
+        opacity: .3;
     }
 
-    .hero-content {
-        margin-top: 130px;
-    }
+    .hero-content { margin-top: 100px; }
+    .intro { grid-template-columns: 1fr; gap: 35px; }
+    section:not(.hero) { padding: 85px 7%; }
 
-    .intro {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    section:not(.hero) {
-        padding: 85px 7%;
-    }
-
-    .wanted-card {
-        padding: 20px;
-    }
-
-    .trailer-box {
-        height: 260px;
-    }
+    .city-stats { grid-template-columns: 1fr; }
+    .city-stat { border-right: none; border-bottom: 1px solid #2a1018; }
+    .wanted-card { padding: 20px; }
+    .trailer-box { height: 260px; }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -540,13 +558,13 @@ footer p {
 <canvas id="webCanvas"></canvas>
 
 <nav>
-    <div class="logo">SPIDER<span>MAN.</span></div>
-
+    <div class="logo">NAMMA<span>SPIDER.</span></div>
     <div class="nav-links">
         <a href="#home">HOME</a>
         <a href="#story">STORY</a>
+        <a href="#hero">ARJUN</a>
         <a href="#wanted">WANTED</a>
-        <a href="#trailer">TRAILER</a>
+        <a href="#trailer">CITY</a>
     </div>
 </nav>
 
@@ -554,52 +572,167 @@ footer p {
 
 <header class="hero" id="home">
 
-    <img class="hero-image"
-         src="spiderman.jpg"
-         alt="Spider-Man">
+    <!-- Bengaluru night cityscape + Spiderman SVG (no external image) -->
+    <svg class="hero-image" viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg" aria-label="Arjun Nayak swinging over Namma Nagara skyline">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a020f"/>
+          <stop offset="100%" stop-color="#1a0518"/>
+        </linearGradient>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff1838" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#ff1838" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <rect width="700" height="600" fill="url(#sky)"/>
+      <!-- Stars -->
+      <circle cx="50" cy="30" r="1" fill="#fff" opacity=".7"/>
+      <circle cx="120" cy="15" r="1.2" fill="#fff" opacity=".5"/>
+      <circle cx="200" cy="45" r="1" fill="#fff" opacity=".6"/>
+      <circle cx="310" cy="20" r="1.5" fill="#fff" opacity=".8"/>
+      <circle cx="470" cy="10" r="1.2" fill="#fff" opacity=".7"/>
+      <circle cx="560" cy="50" r="1" fill="#fff" opacity=".5"/>
+      <circle cx="620" cy="22" r="1.3" fill="#fff" opacity=".6"/>
+      <circle cx="80" cy="80" r="0.8" fill="#fff" opacity=".4"/>
+      <circle cx="650" cy="70" r="1" fill="#fff" opacity=".5"/>
+      <!-- Background buildings -->
+      <rect x="0" y="380" width="40" height="220" fill="#1a0d1f" opacity=".6"/>
+      <rect x="45" y="340" width="30" height="260" fill="#200e26" opacity=".6"/>
+      <rect x="80" y="360" width="35" height="240" fill="#1a0d1f" opacity=".6"/>
+      <rect x="620" y="350" width="40" height="250" fill="#1a0d1f" opacity=".6"/>
+      <rect x="665" y="370" width="35" height="230" fill="#200e26" opacity=".6"/>
+      <!-- Vidhana Soudha style dome -->
+      <rect x="130" y="410" width="80" height="190" fill="#2a1535"/>
+      <rect x="140" y="395" width="60" height="20" fill="#38194a"/>
+      <rect x="150" y="380" width="40" height="20" fill="#38194a"/>
+      <rect x="135" y="410" width="8" height="190" fill="#1e0f29"/>
+      <rect x="148" y="410" width="8" height="190" fill="#1e0f29"/>
+      <rect x="161" y="410" width="8" height="190" fill="#1e0f29"/>
+      <rect x="174" y="410" width="8" height="190" fill="#1e0f29"/>
+      <rect x="187" y="410" width="8" height="190" fill="#1e0f29"/>
+      <ellipse cx="170" cy="380" rx="30" ry="12" fill="#4a1f60"/>
+      <rect x="167" y="355" width="6" height="30" fill="#5a2570"/>
+      <circle cx="170" cy="354" r="4" fill="#ff1838"/>
+      <rect x="140" y="420" width="8" height="6" fill="#f4a800" opacity=".8"/>
+      <rect x="155" y="420" width="8" height="6" fill="#f4a800" opacity=".6"/>
+      <rect x="170" y="420" width="8" height="6" fill="#f4a800" opacity=".9"/>
+      <rect x="140" y="440" width="8" height="6" fill="#ff7a00" opacity=".5"/>
+      <rect x="155" y="440" width="8" height="6" fill="#f4a800" opacity=".7"/>
+      <!-- UB City glass tower -->
+      <rect x="230" y="310" width="55" height="290" fill="#1c1030"/>
+      <rect x="234" y="315" width="10" height="280" fill="#2a1848" opacity=".8"/>
+      <rect x="248" y="315" width="10" height="280" fill="#2a1848" opacity=".8"/>
+      <rect x="262" y="315" width="10" height="280" fill="#2a1848" opacity=".8"/>
+      <rect x="234" y="320" width="8" height="5" fill="#ff183844"/>
+      <rect x="248" y="320" width="8" height="5" fill="#ff183844"/>
+      <rect x="262" y="320" width="8" height="5" fill="#f4a80088"/>
+      <rect x="234" y="335" width="8" height="5" fill="#f4a80066"/>
+      <rect x="248" y="335" width="8" height="5" fill="#ff183844"/>
+      <rect x="262" y="335" width="8" height="5" fill="#ff183844"/>
+      <rect x="234" y="350" width="8" height="5" fill="#f4a80088"/>
+      <rect x="248" y="350" width="8" height="5" fill="#f4a80066"/>
+      <rect x="262" y="365" width="8" height="5" fill="#f4a80088"/>
+      <rect x="254" y="300" width="7" height="15" fill="#5a2570"/>
+      <circle cx="257" cy="299" r="5" fill="#ff1838" filter="url(#blur2)"/>
+      <circle cx="257" cy="299" r="2" fill="#fff"/>
+      <!-- Manyata-style IT park -->
+      <rect x="305" y="360" width="70" height="240" fill="#150c22"/>
+      <rect x="310" y="340" width="60" height="25" fill="#1f1133"/>
+      <rect x="315" y="325" width="50" height="20" fill="#281540"/>
+      <line x1="320" y1="360" x2="320" y2="600" stroke="#2e1a44" stroke-width="1"/>
+      <line x1="335" y1="360" x2="335" y2="600" stroke="#2e1a44" stroke-width="1"/>
+      <line x1="350" y1="360" x2="350" y2="600" stroke="#2e1a44" stroke-width="1"/>
+      <line x1="365" y1="360" x2="365" y2="600" stroke="#2e1a44" stroke-width="1"/>
+      <rect x="312" y="368" width="12" height="8" fill="#f4a80077"/>
+      <rect x="330" y="368" width="12" height="8" fill="#ff183855"/>
+      <rect x="348" y="368" width="12" height="8" fill="#f4a80077"/>
+      <rect x="312" y="385" width="12" height="8" fill="#ff183855"/>
+      <rect x="330" y="385" width="12" height="8" fill="#f4a80099"/>
+      <rect x="348" y="385" width="12" height="8" fill="#ff183855"/>
+      <rect x="305" y="358" width="70" height="3" fill="#ff1838" opacity=".5"/>
+      <!-- Telecom tower -->
+      <rect x="398" y="280" width="12" height="320" fill="#1a0d22"/>
+      <rect x="395" y="350" width="18" height="4" fill="#2a1535"/>
+      <rect x="393" y="400" width="22" height="4" fill="#2a1535"/>
+      <rect x="402" y="260" width="4" height="25" fill="#2a1535"/>
+      <circle cx="404" cy="258" r="5" fill="#ff1838" filter="url(#blur2)"/>
+      <circle cx="404" cy="258" r="2" fill="#fff"/>
+      <!-- Wide building right -->
+      <rect x="430" y="420" width="90" height="180" fill="#1e0f2a"/>
+      <rect x="438" y="430" width="14" height="20" rx="7" fill="#2d1540" stroke="#3d1f55" stroke-width="1"/>
+      <rect x="458" y="430" width="14" height="20" rx="7" fill="#2d1540" stroke="#3d1f55" stroke-width="1"/>
+      <rect x="478" y="430" width="14" height="20" rx="7" fill="#2d1540" stroke="#3d1f55" stroke-width="1"/>
+      <rect x="498" y="430" width="14" height="20" rx="7" fill="#2d1540" stroke="#3d1f55" stroke-width="1"/>
+      <rect x="438" y="460" width="14" height="20" rx="7" fill="#f4a80044"/>
+      <rect x="458" y="460" width="14" height="20" rx="7" fill="#ff183844"/>
+      <rect x="478" y="460" width="14" height="20" rx="7" fill="#f4a80044"/>
+      <rect x="440" y="418" width="70" height="5" fill="#ff1838" opacity=".6"/>
+      <!-- Ground -->
+      <rect x="0" y="570" width="700" height="30" fill="#0d0511"/>
+      <ellipse cx="257" cy="575" rx="40" ry="5" fill="#ff1838" opacity=".15" filter="url(#blur5)"/>
+      <ellipse cx="404" cy="575" rx="20" ry="4" fill="#ff1838" opacity=".2" filter="url(#blur5)"/>
+      <!-- Building labels -->
+      <text x="145" y="460" font-family="Anton,sans-serif" font-size="10" fill="#ffffff22" letter-spacing="2">VIDHANA SOUDHA</text>
+      <text x="307" y="440" font-family="Anton,sans-serif" font-size="10" fill="#ffffff22" letter-spacing="2">MANYATA TECH</text>
+      <!-- Web line -->
+      <line x1="340" y1="0" x2="390" y2="175" stroke="#ff183888" stroke-width="1.5" stroke-dasharray="6 3"/>
+      <!-- ARJUN NAYAK / Spider-Man figure -->
+      <ellipse cx="400" cy="195" rx="14" ry="20" fill="#cc0020"/>
+      <line x1="400" y1="210" x2="385" y2="240" stroke="#0a0a7a" stroke-width="5" stroke-linecap="round"/>
+      <line x1="385" y1="240" x2="378" y2="265" stroke="#0a0a7a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="400" y1="210" x2="415" y2="235" stroke="#0a0a7a" stroke-width="5" stroke-linecap="round"/>
+      <line x1="415" y1="235" x2="420" y2="262" stroke="#0a0a7a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="395" y1="190" x2="365" y2="160" stroke="#0a0a7a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="365" y1="160" x2="345" y2="130" stroke="#0a0a7a" stroke-width="3" stroke-linecap="round"/>
+      <line x1="405" y1="190" x2="435" y2="175" stroke="#0a0a7a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="400" cy="178" r="13" fill="#cc0020"/>
+      <ellipse cx="395" cy="175" rx="5" ry="4" fill="white"/>
+      <ellipse cx="406" cy="175" rx="5" ry="4" fill="white"/>
+      <line x1="390" y1="178" x2="412" y2="178" stroke="#8a0010" stroke-width=".8"/>
+      <line x1="388" y1="184" x2="414" y2="184" stroke="#8a0010" stroke-width=".8"/>
+      <line x1="390" y1="190" x2="412" y2="190" stroke="#8a0010" stroke-width=".8"/>
+      <line x1="390" y1="196" x2="412" y2="196" stroke="#8a0010" stroke-width=".8"/>
+      <!-- Kannada ನ on chest -->
+      <text x="400" y="202" font-family="serif" font-size="9" fill="#3a3aff" text-anchor="middle" font-weight="bold">ನ</text>
+      <circle cx="400" cy="195" r="18" fill="url(#glow)" filter="url(#blur5)" opacity=".4"/>
+    </svg>
 
     <div class="hero-content">
-
         <div class="eyebrow">
-            YOUR FRIENDLY NEIGHBOURHOOD HERO
+            BENGALURU'S FRIENDLY NEIGHBOURHOOD HERO
         </div>
-
         <h1>
-            SPIDER
-            <span>MAN.</span>
+            ARJUN
+            <span>NAYAK.</span>
         </h1>
-
         <p class="hero-description">
-            One city. One mask. A thousand dangers.
-            New York has a hero... but does it know his name?
+            IISc dropout. Auto-rickshaw driver's son. Bitten by a
+            radioactive spider in the ISRO research corridor on
+            Outer Ring Road — now Bengaluru's greatest protector.
+            They call him <strong style="color:#fff">Namma Spider.</strong>
         </p>
-
         <div class="hero-buttons">
-            <a href="#wanted" class="btn">
-                EXPLORE THE STORY ↗
-            </a>
-
-            <a href="#trailer" class="btn btn-outline">
-                WATCH TRAILER ▶
-            </a>
+            <a href="#story" class="btn">HIS STORY ↗</a>
+            <a href="#wanted" class="btn btn-outline">WANTED POSTER ↓</a>
         </div>
-
     </div>
 
-    <div class="scroll-hint">
-        SCROLL TO EXPLORE ↓
-    </div>
+    <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
 
 </header>
 
-<!-- MOVING STRIP -->
+<!-- MARQUEE -->
 
 <div class="marquee">
     <div class="marquee-track">
-        &nbsp; WITH GREAT POWER COMES GREAT RESPONSIBILITY ✦
-        &nbsp; WITH GREAT POWER COMES GREAT RESPONSIBILITY ✦
-        &nbsp; WITH GREAT POWER COMES GREAT RESPONSIBILITY ✦
-        &nbsp; WITH GREAT POWER COMES GREAT RESPONSIBILITY ✦
+        &nbsp; NAMMA NAGARA NEEDS A HERO ✦
+        &nbsp; ನಮ್ಮ ನಗರ — ನಮ್ಮ ರಕ್ಷಕ ✦
+        &nbsp; BENGALURU NEVER SLEEPS ✦
+        &nbsp; NAMMA NAGARA NEEDS A HERO ✦
+        &nbsp; ನಮ್ಮ ನಗರ — ನಮ್ಮ ರಕ್ಷಕ ✦
+        &nbsp; BENGALURU NEVER SLEEPS ✦
     </div>
 </div>
 
@@ -608,31 +741,325 @@ footer p {
 <section class="intro" id="story">
 
     <div class="reveal">
-
-        <div class="section-label">
-            THE LEGEND BEGINS
-        </div>
-
+        <div class="section-label">THE LEGEND OF NAMMA NAGARA</div>
         <h2 class="section-heading">
-            BEHIND<br>
-            THE <span>MASK.</span>
+            BEHIND<br>THE <span>MASK.</span>
         </h2>
-
         <p class="intro-text">
-            By day, just another face in the crowd.
-            By night, a symbol of hope swinging above
-            the streets of New York.
-
+            <strong style="color:#fff">Arjun Nayak</strong> grew up in
+            Rajajinagar, the son of an auto-rickshaw driver and a
+            Kannada schoolteacher. A scholarship kid at IISc, he was
+            pursuing his PhD in bio-robotics when a contaminated
+            specimen — a radioactive spider from the synthetic-biology
+            lab on Outer Ring Road — changed everything.
             <br><br>
-
-            A hero isn't defined by the mask he wears.
-            He's defined by the choices he makes.
+            By day he delivers food on a Swiggy bike to pay rent near
+            Jayanagar 4th Block. By night he swings between the glass
+            towers of UB City, over the neon of Brigade Road, and
+            through the jacaranda canopy of Cubbon Park — the
+            <strong style="color:#fff">Namma Spider</strong> of
+            Bengaluru, protector of 14 million.
         </p>
-
     </div>
 
     <div class="intro-visual reveal">
-        <img src="spiderman.jpg" alt="Spider-Man portrait">
+      <!-- SPIDER-VERSE STYLE: Indian Arjun Nayak, half-masked, bold outlines, halftone dots -->
+      <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" aria-label="Arjun Nayak Spider-Verse style portrait">
+        <defs>
+          <!-- Ben-Day dot pattern (Spider-Verse signature) -->
+          <pattern id="dots1" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.5" fill="#ff183822"/>
+          </pattern>
+          <pattern id="dots2" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="2.5" cy="2.5" r="1.2" fill="#1428a022"/>
+          </pattern>
+          <pattern id="dotsBlk" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#00000030"/>
+          </pattern>
+          <clipPath id="leftV">
+            <rect x="0" y="0" width="150" height="420"/>
+          </clipPath>
+          <clipPath id="rightV">
+            <rect x="150" y="0" width="150" height="420"/>
+          </clipPath>
+        </defs>
+
+        <!-- BG — deep dark with halftone dots (Spider-Verse feel) -->
+        <rect width="300" height="420" fill="#0a0208"/>
+        <rect width="300" height="420" fill="url(#dotsBlk)"/>
+
+        <!-- Speed lines radiating from centre (Spider-Verse action) -->
+        <line x1="150" y1="210" x2="0" y2="0" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="80" y2="0" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="160" y2="0" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="240" y2="0" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="300" y2="0" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="300" y2="80" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="300" y2="200" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="300" y2="420" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="0" y2="420" stroke="#ffffff08" stroke-width="1.5"/>
+        <line x1="150" y1="210" x2="0" y2="200" stroke="#ffffff08" stroke-width="1.5"/>
+
+        <!-- === BODY — Spider-Verse flat bold colour === -->
+        <!-- Blue torso left panel -->
+        <path d="M150,185 C118,186 88,196 76,224 L70,330 L152,330 Z" fill="#1428a0"/>
+        <path d="M150,185 C118,186 88,196 76,224 L70,330 L152,330 Z" fill="url(#dots2)"/>
+        <!-- Red torso right panel -->
+        <path d="M150,185 C182,186 212,196 224,224 L230,330 L148,330 Z" fill="#dd0020"/>
+        <path d="M150,185 C182,186 212,196 224,224 L230,330 L148,330 Z" fill="url(#dots1)"/>
+        <!-- Torso bold outline -->
+        <path d="M150,185 C118,186 88,196 76,224 L70,330 L230,330 L224,224 C212,196 182,186 150,185 Z" fill="none" stroke="#000" stroke-width="3.5"/>
+
+        <!-- Web pattern on red side — bold thick lines (Spider-Verse style) -->
+        <path d="M153,202 Q172,197 192,202" stroke="#000" stroke-width="1.8" fill="none"/>
+        <path d="M155,218 Q175,213 195,218" stroke="#000" stroke-width="1.8" fill="none"/>
+        <path d="M156,234 Q176,229 196,234" stroke="#000" stroke-width="1.8" fill="none"/>
+        <path d="M156,250 Q175,245 194,250" stroke="#000" stroke-width="1.8" fill="none"/>
+        <path d="M155,266 Q174,261 193,266" stroke="#000" stroke-width="1.8" fill="none"/>
+        <path d="M153,282 Q172,277 191,282" stroke="#000" stroke-width="1.8" fill="none"/>
+        <line x1="162" y1="198" x2="160" y2="326" stroke="#000" stroke-width="1.5"/>
+        <line x1="177" y1="194" x2="176" y2="326" stroke="#000" stroke-width="1.5"/>
+        <line x1="192" y1="197" x2="192" y2="322" stroke="#000" stroke-width="1.5"/>
+
+        <!-- Spider emblem — bold Spider-Verse style -->
+        <ellipse cx="150" cy="232" rx="13" ry="7" fill="#000"/>
+        <path d="M137,232 L116,222 M137,232 L114,242" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M163,232 L184,222 M163,232 L186,242" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="150" cy="232" rx="13" ry="7" fill="none" stroke="#dd0020" stroke-width="1.2"/>
+        <text x="150" y="236" font-family="serif" font-size="8" fill="#4455ff" text-anchor="middle" font-weight="bold">ನ</text>
+
+        <!-- Left arm — blue, bold thick stroke -->
+        <path d="M80,224 Q52,210 28,188 Q14,175 4,162" stroke="#1428a0" stroke-width="30" fill="none" stroke-linecap="round"/>
+        <path d="M80,224 Q52,210 28,188 Q14,175 4,162" stroke="#000" stroke-width="34" fill="none" stroke-linecap="round" opacity=".9"/>
+        <path d="M80,224 Q52,210 28,188 Q14,175 4,162" stroke="#1428a0" stroke-width="28" fill="none" stroke-linecap="round"/>
+
+        <!-- Right arm — red, bent -->
+        <path d="M220,224 Q244,232 258,252 Q268,268 265,290" stroke="#000" stroke-width="30" fill="none" stroke-linecap="round"/>
+        <path d="M220,224 Q244,232 258,252 Q268,268 265,290" stroke="#dd0020" stroke-width="26" fill="none" stroke-linecap="round"/>
+
+        <!-- Legs -->
+        <path d="M118,328 Q102,368 90,395 Q84,410 80,420" stroke="#000" stroke-width="34" fill="none" stroke-linecap="round"/>
+        <path d="M118,328 Q102,368 90,395 Q84,410 80,420" stroke="#1428a0" stroke-width="28" fill="none" stroke-linecap="round"/>
+        <path d="M182,328 Q198,368 210,395 Q216,410 220,420" stroke="#000" stroke-width="34" fill="none" stroke-linecap="round"/>
+        <path d="M182,328 Q198,368 210,395 Q216,410 220,420" stroke="#dd0020" stroke-width="28" fill="none" stroke-linecap="round"/>
+
+        <!-- Web shooter — bright glowing dot Spider-Verse style -->
+        <circle cx="6" cy="162" r="10" fill="#dd0020" stroke="#000" stroke-width="2.5"/>
+        <circle cx="6" cy="162" r="5" fill="#ff4466"/>
+        <!-- Web line -->
+        <path d="M6,152 Q75,88 150,40" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M6,152 Q75,88 150,40" stroke="#000" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".3"/>
+
+        <!-- === HEAD === -->
+        <!-- Neck — Indian skin -->
+        <path d="M136,178 L136,192 L164,192 L164,178 Q164,166 150,162 Q136,166 136,178 Z" fill="#b87040" stroke="#000" stroke-width="2.5"/>
+
+        <!-- LEFT HALF — Indian unmasked face, Spider-Verse flat colour + bold outlines -->
+        <path d="M150,108 Q116,108 106,132 Q96,158 104,176 Q112,192 136,194 L150,194 Z" fill="#b87040" stroke="#000" stroke-width="3" clip-path="url(#leftV)"/>
+        <!-- Face halftone shading -->
+        <rect x="0" y="108" width="150" height="86" fill="url(#dotsBlk)" clip-path="url(#leftV)" opacity=".3"/>
+
+        <!-- Hair — flat bold black, wavy Spider-Verse style -->
+        <path d="M106,132 Q108,106 128,99 Q142,94 150,96 L150,108 Q136,108 125,113 Q112,120 108,136 Z" fill="#100a04" stroke="#000" stroke-width="2.5" clip-path="url(#leftV)"/>
+        <!-- Hair highlight (Spider-Verse uses a single bold highlight stroke) -->
+        <path d="M112,112 Q120,105 130,102" stroke="#3a2010" stroke-width="3" fill="none" stroke-linecap="round" clip-path="url(#leftV)"/>
+
+        <!-- Left eyebrow — very thick, Spider-Verse bold -->
+        <path d="M110,140 Q123,133 138,136" stroke="#100a04" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <!-- Left eye — big, flat colour, bold outline -->
+        <path d="M112,150 Q124,140 138,146 Q134,160 112,158 Z" fill="#f5f0e8" stroke="#000" stroke-width="2.5"/>
+        <ellipse cx="125" cy="152" rx="7.5" ry="7" fill="#1a0a04" stroke="#000" stroke-width="1"/>
+        <ellipse cx="125" cy="152" rx="4" ry="4" fill="#000"/>
+        <ellipse cx="128" cy="149" rx="2" ry="2" fill="#fff"/>
+        <!-- Eyelid bold line -->
+        <path d="M112,150 Q124,140 138,146" stroke="#000" stroke-width="2.5" fill="none"/>
+
+        <!-- Nose — flat shadow, Spider-Verse simple bold -->
+        <path d="M144,150 Q145,162 142,168 Q146,172 150,170" stroke="#7a3a18" stroke-width="2" fill="none" stroke-linecap="round" clip-path="url(#leftV)"/>
+        <path d="M140,167 Q144,172 150,170" stroke="#000" stroke-width="2" fill="none" clip-path="url(#leftV)"/>
+
+        <!-- Mouth — determined clench, Spider-Verse bold lines -->
+        <path d="M130,178 Q140,174 150,177" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round" clip-path="url(#leftV)"/>
+        <path d="M132,183 Q141,186 149,183" stroke="#6b2a10" stroke-width="2" fill="none" stroke-linecap="round" clip-path="url(#leftV)"/>
+        <!-- Lip fill -->
+        <path d="M130,178 Q140,174 150,177 L149,183 Q141,186 132,183 Z" fill="#8a3820" clip-path="url(#leftV)"/>
+
+        <!-- RIGHT HALF — full Spider-Man mask, Spider-Verse bold flat -->
+        <path d="M150,108 Q184,108 194,132 Q204,158 196,176 Q188,192 164,194 L150,194 Z" fill="#dd0020" stroke="#000" stroke-width="3" clip-path="url(#rightV)"/>
+        <!-- Halftone on red mask -->
+        <rect x="150" y="108" width="150" height="86" fill="url(#dots1)" clip-path="url(#rightV)" opacity=".5"/>
+
+        <!-- Mask web lines — bold Spider-Verse style (radial from eye) -->
+        <path d="M150,120 Q164,121 174,128 Q184,136 188,148" stroke="#000" stroke-width="1.5" fill="none" clip-path="url(#rightV)"/>
+        <path d="M150,132 Q162,133 171,139 Q180,146 182,156" stroke="#000" stroke-width="1.5" fill="none" clip-path="url(#rightV)"/>
+        <path d="M150,144 Q160,145 167,150 Q173,156 174,165" stroke="#000" stroke-width="1.5" fill="none" clip-path="url(#rightV)"/>
+        <line x1="150" y1="108" x2="150" y2="192" stroke="#000" stroke-width="1.5" clip-path="url(#rightV)"/>
+        <line x1="162" y1="109" x2="166" y2="192" stroke="#000" stroke-width="1.2" clip-path="url(#rightV)"/>
+        <line x1="174" y1="113" x2="180" y2="190" stroke="#000" stroke-width="1.2" clip-path="url(#rightV)"/>
+        <line x1="186" y1="120" x2="192" y2="184" stroke="#000" stroke-width="1.2" clip-path="url(#rightV)"/>
+
+        <!-- Right lens — Spider-Verse bold white teardrop, slight squint -->
+        <path d="M184,146 Q178,136 167,138 Q160,146 162,158 Q166,168 176,166 Q185,160 184,146 Z" fill="white" stroke="#000" stroke-width="2.5" clip-path="url(#rightV)"/>
+        <!-- Lens inner blue tint -->
+        <path d="M182,148 Q177,140 168,142 Q163,148 165,157 Q169,165 177,162 Q183,157 182,148 Z" fill="#c8e0ff" opacity=".6" clip-path="url(#rightV)"/>
+        <!-- Lens highlight dot -->
+        <ellipse cx="174" cy="148" rx="3.5" ry="2.5" fill="#fff" clip-path="url(#rightV)"/>
+
+        <!-- Half-mask seam — thick bold black line (signature Spider-Verse boundary) -->
+        <line x1="150" y1="96" x2="150" y2="195" stroke="#000" stroke-width="4"/>
+
+        <!-- Collar bold outline -->
+        <path d="M136,192 Q143,198 150,197 Q157,198 164,192" stroke="#000" stroke-width="2.5" fill="none"/>
+
+        <!-- Name — Spider-Verse bold pop text -->
+        <rect x="40" y="398" width="220" height="18" fill="#dd0020" rx="2"/>
+        <text x="150" y="412" font-family="Anton,sans-serif" font-size="12" fill="#fff" text-anchor="middle" letter-spacing="5">ARJUN NAYAK</text>
+      </svg>
+    </div>
+
+</section>
+
+<!-- CITY STATS -->
+
+<div class="city-stats reveal">
+    <div class="city-stat">
+        <h3>127</h3>
+        <p>CRIMES FOILED THIS MONTH</p>
+    </div>
+    <div class="city-stat">
+        <h3>14M</h3>
+        <p>CITIZENS PROTECTED</p>
+    </div>
+    <div class="city-stat">
+        <h3>∞</h3>
+        <p>CUPS OF FILTER COFFEE</p>
+    </div>
+</div>
+
+<!-- CHARACTER PROFILE -->
+
+<section class="intro" id="hero" style="background:#0d0810;">
+
+    <div class="intro-visual reveal" style="order:2;">
+      <!-- SPIDER-VERSE STYLE: Arjun Nayak ID card — Indian face, bold outlines, halftone -->
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-label="Arjun Nayak Spider-Verse ID card">
+        <defs>
+          <pattern id="cardDots" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="2.5" cy="2.5" r="1" fill="#ffffff18"/>
+          </pattern>
+          <pattern id="skinDots" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.9" fill="#6b300810"/>
+          </pattern>
+        </defs>
+
+        <!-- Card BG — Spider-Verse black + halftone -->
+        <rect width="300" height="400" fill="#0d0208" rx="6"/>
+        <rect width="300" height="400" fill="url(#cardDots)" rx="6"/>
+        <!-- Card border — bold yellow Spider-Verse accent -->
+        <rect x="5" y="5" width="290" height="390" fill="none" stroke="#ff1838" stroke-width="3.5" rx="5"/>
+        <!-- Header band -->
+        <rect x="5" y="5" width="290" height="44" fill="#dd0020" rx="5"/>
+        <text x="150" y="32" font-family="Anton,sans-serif" font-size="14" fill="#fff" text-anchor="middle" letter-spacing="5">NAMMA NAGARA ID</text>
+
+        <!-- Photo frame — bold thick border Spider-Verse -->
+        <rect x="84" y="56" width="132" height="152" fill="#180808" rx="3"/>
+        <rect x="84" y="56" width="132" height="152" fill="none" stroke="#000" stroke-width="4" rx="3"/>
+
+        <!-- === SPIDER-VERSE INDIAN FACE === -->
+        <!-- Hair — bold flat black -->
+        <path d="M96,98 Q98,66 122,58 Q140,52 158,54 Q178,58 188,72 Q196,84 196,98 L196,102 Q188,98 170,96 Q154,94 138,95 Q118,96 102,100 Z" fill="#100805" stroke="#000" stroke-width="3"/>
+        <!-- Hair highlight - single bold stroke Spider-Verse style -->
+        <path d="M104,88 Q114,74 128,68" stroke="#281408" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M136,64 Q148,60 160,62" stroke="#281408" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+        <!-- Face — flat warm Indian skin, bold outline -->
+        <path d="M96,118 Q94,98 100,96 L196,96 Q202,98 200,118 Q198,152 192,166 Q180,188 150,195 Q120,188 108,166 Q102,152 96,118 Z" fill="#b87040" stroke="#000" stroke-width="3.5"/>
+        <!-- Halftone on face for depth -->
+        <path d="M96,118 Q94,98 100,96 L196,96 Q202,98 200,118 Q198,152 192,166 Q180,188 150,195 Q120,188 108,166 Q102,152 96,118 Z" fill="url(#skinDots)"/>
+
+        <!-- Ears -->
+        <path d="M96,122 Q89,126 88,138 Q89,148 96,146" fill="#9c6035" stroke="#000" stroke-width="2.5"/>
+        <path d="M200,122 Q207,126 208,138 Q207,148 200,146" fill="#9c6035" stroke="#000" stroke-width="2.5"/>
+
+        <!-- Eyebrows — very thick Spider-Verse bold -->
+        <path d="M105,116 Q121,108 138,111" stroke="#100805" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M162,111 Q179,108 193,116" stroke="#100805" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+        <!-- Left eye — big Spider-Verse style -->
+        <path d="M105,128 Q120,117 138,124 Q133,140 105,138 Z" fill="#f8f4e8" stroke="#000" stroke-width="2.5"/>
+        <ellipse cx="121" cy="130" rx="8.5" ry="8" fill="#180c04" stroke="#000" stroke-width="1.5"/>
+        <ellipse cx="121" cy="130" rx="4.5" ry="4.5" fill="#000"/>
+        <ellipse cx="124" cy="127" rx="2.5" ry="2.5" fill="#fff"/>
+        <path d="M105,128 Q120,117 138,124" stroke="#000" stroke-width="3" fill="none"/>
+
+        <!-- Right eye -->
+        <path d="M162,124 Q180,117 193,128 Q193,138 168,140 Z" fill="#f8f4e8" stroke="#000" stroke-width="2.5"/>
+        <ellipse cx="178" cy="130" rx="8.5" ry="8" fill="#180c04" stroke="#000" stroke-width="1.5"/>
+        <ellipse cx="178" cy="130" rx="4.5" ry="4.5" fill="#000"/>
+        <ellipse cx="181" cy="127" rx="2.5" ry="2.5" fill="#fff"/>
+        <path d="M162,124 Q180,117 193,128" stroke="#000" stroke-width="3" fill="none"/>
+
+        <!-- Nose — Spider-Verse bold simple -->
+        <path d="M150,132 L147,158 Q144,164 138,167 Q144,172 150,170 Q156,172 162,167 Q156,164 153,158 Z" fill="#8a4820" stroke="#000" stroke-width="2" opacity=".7"/>
+
+        <!-- Mouth — firm, Spider-Verse heavy lines -->
+        <path d="M128,178 Q140,172 150,175 Q160,172 172,178" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M128,178 Q140,183 150,182 Q160,183 172,178 Q160,192 150,193 Q140,192 128,178 Z" fill="#7a3010" stroke="#000" stroke-width="2"/>
+
+        <!-- Neck + suit collar -->
+        <path d="M134,194 L134,208 L166,208 L166,194 Z" fill="#b87040" stroke="#000" stroke-width="2.5"/>
+        <path d="M114,208 Q132,200 150,202 Q168,200 186,208" fill="#dd0020" stroke="#000" stroke-width="2.5"/>
+
+        <!-- === TEXT / STATS === -->
+        <text x="150" y="232" font-family="Anton,sans-serif" font-size="18" fill="#f5f3f1" text-anchor="middle" letter-spacing="2">ARJUN NAYAK</text>
+        <rect x="80" y="237" width="140" height="16" fill="#dd0020" rx="2"/>
+        <text x="150" y="249" font-family="Anton,sans-serif" font-size="9" fill="#fff" text-anchor="middle" letter-spacing="5">NAMMA SPIDER</text>
+
+        <line x1="20" y1="258" x2="280" y2="258" stroke="#ff183860" stroke-width="2"/>
+
+        <text x="20" y="276" font-family="Inter,sans-serif" font-size="8" fill="#ff1838" letter-spacing="2">DOB</text>
+        <text x="20" y="288" font-family="Inter,sans-serif" font-size="9" fill="#ddd">14 NOV 2026 · RAJAJINAGAR, BLR</text>
+        <text x="20" y="304" font-family="Inter,sans-serif" font-size="8" fill="#ff1838" letter-spacing="2">OCCUPATION</text>
+        <text x="20" y="316" font-family="Inter,sans-serif" font-size="9" fill="#ddd">PHD STUDENT (DROPOUT) / SWIGGY</text>
+        <text x="20" y="332" font-family="Inter,sans-serif" font-size="8" fill="#ff1838" letter-spacing="2">POWERS</text>
+        <text x="20" y="344" font-family="Inter,sans-serif" font-size="9" fill="#ddd">WEB · WALL CRAWL · SPIDER-SENSE</text>
+        <text x="20" y="360" font-family="Inter,sans-serif" font-size="8" fill="#ff1838" letter-spacing="2">WEAKNESS</text>
+        <text x="20" y="372" font-family="Inter,sans-serif" font-size="9" fill="#ddd">SILK BOARD TRAFFIC · POWER CUTS</text>
+
+        <!-- Barcode — bold Spider-Verse style -->
+        <rect x="84" y="382" width="132" height="12" fill="#ffffff08" rx="2"/>
+        <line x1="90" y1="382" x2="90" y2="394" stroke="#fff" stroke-width="2.5" opacity=".5"/>
+        <line x1="96" y1="382" x2="96" y2="394" stroke="#fff" stroke-width="1.5" opacity=".3"/>
+        <line x1="101" y1="382" x2="101" y2="394" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <line x1="107" y1="382" x2="107" y2="394" stroke="#fff" stroke-width="1.5" opacity=".3"/>
+        <line x1="112" y1="382" x2="112" y2="394" stroke="#fff" stroke-width="2.5" opacity=".5"/>
+        <line x1="118" y1="382" x2="118" y2="394" stroke="#fff" stroke-width="1.5" opacity=".3"/>
+        <line x1="124" y1="382" x2="124" y2="394" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <line x1="130" y1="382" x2="130" y2="394" stroke="#fff" stroke-width="1.5" opacity=".3"/>
+        <line x1="136" y1="382" x2="136" y2="394" stroke="#fff" stroke-width="2" opacity=".5"/>
+        <line x1="142" y1="382" x2="142" y2="394" stroke="#fff" stroke-width="1.5" opacity=".3"/>
+        <line x1="148" y1="382" x2="148" y2="394" stroke="#fff" stroke-width="2.5" opacity=".5"/>
+      </svg>
+    </div>
+
+    <div class="reveal">
+        <div class="section-label">THE MAN BEHIND THE WEB</div>
+        <h2 class="section-heading">
+            ARJUN<br><span>NAYAK.</span>
+        </h2>
+        <p class="intro-text">
+            Born in <strong style="color:#fff">Rajajinagar</strong>, raised on idli-vada
+            and Kannada comics, Arjun Nayak was the first in his family to
+            clear IISc entrance. His speciality: bio-robotic web mechanics —
+            ironically the exact field he now uses to build his own web shooters
+            from repurposed Bengaluru e-waste.
+            <br><br>
+            His <strong style="color:#fff">suit colours</strong> are deliberate —
+            the deep red of Mysore silk, the blue of the Namma Metro line.
+            The <strong style="color:#fff">"ನ"</strong> on his chest stands for
+            <em>Namma</em> — ours. Because Bengaluru isn't just the city he
+            protects. It's the city that made him.
+        </p>
     </div>
 
 </section>
@@ -642,97 +1069,223 @@ footer p {
 <section class="wanted" id="wanted">
 
     <div class="reveal">
-
-        <div class="section-label">
-            CONFIDENTIAL • NEW YORK
-        </div>
-
+        <div class="section-label">CONFIDENTIAL • NAMMA NAGARA POLICE DEPT.</div>
         <h2 class="section-heading">
-            THE CITY'S<br>
-            <span>BIGGEST MYSTERY.</span>
+            THE CITY'S<br><span>BIGGEST MYSTERY.</span>
         </h2>
-
     </div>
 
     <div class="wanted-card reveal">
 
         <div class="wanted-top">
-            NEW YORK CITY • OFFICIAL NOTICE
+            NAMMA NAGARA CITY POLICE · OFFICIAL NOTICE — FILE № BLR-2049-SP
         </div>
 
-        <div class="wanted-title">
-            WANTED
+        <div class="wanted-title">WANTED</div>
+
+        <!-- SPIDER-VERSE STYLE: bold flat colour, thick outlines, Ben-Day dots, action pose -->
+        <div class="wanted-photo-wrap">
+          <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" aria-label="Wanted — Namma Spider Spider-Verse style">
+            <defs>
+              <pattern id="wDots1" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="3.5" cy="3.5" r="1.8" fill="#dd002028"/>
+              </pattern>
+              <pattern id="wDots2" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.4" fill="#1428a028"/>
+              </pattern>
+              <pattern id="wDotsBlk" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+                <circle cx="2.5" cy="2.5" r="1.1" fill="#00000020"/>
+              </pattern>
+            </defs>
+
+            <!-- BG — Spider-Verse black + halftone -->
+            <rect width="500" height="400" fill="#0a0206"/>
+            <rect width="500" height="400" fill="url(#wDotsBlk)"/>
+
+            <!-- Speed/action lines (Spider-Verse signature) -->
+            <line x1="250" y1="200" x2="0" y2="20" stroke="#ffffff06" stroke-width="2"/>
+            <line x1="250" y1="200" x2="120" y2="0" stroke="#ffffff06" stroke-width="2"/>
+            <line x1="250" y1="200" x2="260" y2="0" stroke="#ffffff06" stroke-width="2"/>
+            <line x1="250" y1="200" x2="400" y2="0" stroke="#ffffff06" stroke-width="2"/>
+            <line x1="250" y1="200" x2="500" y2="20" stroke="#ffffff06" stroke-width="2"/>
+            <line x1="250" y1="200" x2="500" y2="180" stroke="#ffffff06" stroke-width="2"/>
+            <line x1="250" y1="200" x2="500" y2="380" stroke="#ffffff06" stroke-width="2"/>
+            <line x1="250" y1="200" x2="0" y2="380" stroke="#ffffff06" stroke-width="2"/>
+            <line x1="250" y1="200" x2="0" y2="180" stroke="#ffffff06" stroke-width="2"/>
+
+            <!-- City silhouette — Spider-Verse flat dark -->
+            <rect x="0" y="300" width="55" height="100" fill="#1a0820"/>
+            <rect x="60" y="270" width="45" height="130" fill="#120618"/>
+            <rect x="420" y="285" width="50" height="115" fill="#1a0820"/>
+            <rect x="455" y="260" width="45" height="140" fill="#120618"/>
+
+            <!-- === TORSO — Spider-Verse bold flat === -->
+            <!-- Red left panel -->
+            <path d="M198,142 Q194,136 188,140 L162,172 Q150,188 148,218 L148,318 L252,318 L252,142 Z" fill="#dd0020" stroke="#000" stroke-width="4"/>
+            <path d="M198,142 Q194,136 188,140 L162,172 Q150,188 148,218 L148,318 L252,318 L252,142 Z" fill="url(#wDots1)"/>
+            <!-- Blue right panel -->
+            <path d="M252,142 L252,318 L348,318 L348,218 Q346,188 334,172 L308,140 Q302,136 298,142 Z" fill="#1428a0" stroke="#000" stroke-width="4"/>
+            <path d="M252,142 L252,318 L348,318 L348,218 Q346,188 334,172 L308,140 Q302,136 298,142 Z" fill="url(#wDots2)"/>
+
+            <!-- Web lines on torso — bold Spider-Verse black -->
+            <path d="M158,180 Q204,172 248,176" stroke="#000" stroke-width="2.2" fill="none"/>
+            <path d="M154,200 Q202,192 248,196" stroke="#000" stroke-width="2.2" fill="none"/>
+            <path d="M152,220 Q202,212 248,216" stroke="#000" stroke-width="2.2" fill="none"/>
+            <path d="M151,240 Q201,232 248,236" stroke="#000" stroke-width="2.2" fill="none"/>
+            <path d="M151,260 Q201,252 248,256" stroke="#000" stroke-width="2.2" fill="none"/>
+            <path d="M151,280 Q200,272 247,276" stroke="#000" stroke-width="2.2" fill="none"/>
+            <line x1="166" y1="176" x2="162" y2="315" stroke="#000" stroke-width="2"/>
+            <line x1="186" y1="170" x2="183" y2="315" stroke="#000" stroke-width="2"/>
+            <line x1="206" y1="167" x2="204" y2="315" stroke="#000" stroke-width="2"/>
+            <line x1="226" y1="168" x2="225" y2="315" stroke="#000" stroke-width="2"/>
+            <line x1="246" y1="170" x2="246" y2="315" stroke="#000" stroke-width="2"/>
+
+            <!-- Spider emblem — massive bold Spider-Verse style -->
+            <ellipse cx="252" cy="216" rx="20" ry="12" fill="#000"/>
+            <path d="M232,216 L200,202 M232,216 L196,230" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+            <path d="M272,216 L304,202 M272,216 L308,230" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="252" cy="216" rx="20" ry="12" fill="none" stroke="#dd0020" stroke-width="1.5"/>
+            <text x="252" y="221" font-family="serif" font-size="11" fill="#5566ff" text-anchor="middle" font-weight="bold">ನ</text>
+
+            <!-- Neck — red suit, bold outline -->
+            <path d="M230,134 Q230,122 252,120 Q274,122 274,134 L274,144 L230,144 Z" fill="#dd0020" stroke="#000" stroke-width="4"/>
+
+            <!-- === HEAD / MASK — Spider-Verse bold === -->
+            <path d="M204,72 Q198,46 220,32 Q236,20 252,18 Q268,20 284,32 Q306,46 300,72 Q304,104 294,122 Q282,140 252,143 Q222,140 210,122 Q200,104 204,72 Z" fill="#dd0020" stroke="#000" stroke-width="5"/>
+            <!-- Halftone on mask -->
+            <path d="M204,72 Q198,46 220,32 Q236,20 252,18 Q268,20 284,32 Q306,46 300,72 Q304,104 294,122 Q282,140 252,143 Q222,140 210,122 Q200,104 204,72 Z" fill="url(#wDots1)" opacity=".6"/>
+
+            <!-- Mask web — bold thick black Spider-Verse lines -->
+            <path d="M210,66 Q235,60 252,62 Q269,60 294,66" stroke="#000" stroke-width="2" fill="none"/>
+            <path d="M207,82 Q232,76 252,78 Q272,76 297,82" stroke="#000" stroke-width="2" fill="none"/>
+            <path d="M205,98 Q230,92 252,94 Q274,92 299,98" stroke="#000" stroke-width="2" fill="none"/>
+            <path d="M206,114 Q230,108 252,110 Q274,108 298,114" stroke="#000" stroke-width="2" fill="none"/>
+            <path d="M210,126 Q232,120 252,122 Q272,120 294,126" stroke="#000" stroke-width="2" fill="none"/>
+            <line x1="252" y1="20" x2="252" y2="142" stroke="#000" stroke-width="2"/>
+            <line x1="230" y1="22" x2="222" y2="142" stroke="#000" stroke-width="1.8"/>
+            <line x1="208" y1="34" x2="206" y2="136" stroke="#000" stroke-width="1.8"/>
+            <line x1="274" y1="22" x2="282" y2="142" stroke="#000" stroke-width="1.8"/>
+            <line x1="296" y1="34" x2="298" y2="136" stroke="#000" stroke-width="1.8"/>
+
+            <!-- Eyes — giant Spider-Verse teardrop lenses, bold black outline -->
+            <!-- Left -->
+            <path d="M210,90 Q222,74 240,78 Q250,88 246,106 Q236,118 222,114 Q208,106 210,90 Z" fill="white" stroke="#000" stroke-width="4"/>
+            <!-- Left lens inner blue -->
+            <path d="M213,92 Q223,79 237,82 Q245,91 242,105 Q234,115 222,111 Q212,105 213,92 Z" fill="#c8e0ff" opacity=".7"/>
+            <!-- Left highlight -->
+            <ellipse cx="224" cy="90" rx="7" ry="5" fill="#fff" opacity=".9" transform="rotate(-15,224,90)"/>
+
+            <!-- Right -->
+            <path d="M294,90 Q282,74 264,78 Q254,88 258,106 Q268,118 282,114 Q296,106 294,90 Z" fill="white" stroke="#000" stroke-width="4"/>
+            <path d="M291,92 Q281,79 267,82 Q259,91 262,105 Q270,115 282,111 Q292,105 291,92 Z" fill="#c8e0ff" opacity=".7"/>
+            <ellipse cx="280" cy="90" rx="7" ry="5" fill="#fff" opacity=".9" transform="rotate(15,280,90)"/>
+
+            <!-- === ARMS — Spider-Verse thick bold === -->
+            <!-- Left arm shooting web -->
+            <path d="M165,172 Q120,148 82,116 Q54,92 30,66" stroke="#000" stroke-width="38" fill="none" stroke-linecap="round"/>
+            <path d="M165,172 Q120,148 82,116 Q54,92 30,66" stroke="#dd0020" stroke-width="30" fill="none" stroke-linecap="round"/>
+            <!-- Web shooter -->
+            <circle cx="30" cy="66" r="14" fill="#dd0020" stroke="#000" stroke-width="4"/>
+            <circle cx="30" cy="66" r="7" fill="#ff4466"/>
+            <!-- Web lines (Spider-Verse thick white) -->
+            <path d="M26,54 Q14,22 6,0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M34,54 Q24,20 18,0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M26,54 Q14,22 6,0" stroke="#000" stroke-width="6" fill="none" stroke-linecap="round" opacity=".25"/>
+
+            <!-- Right arm dynamic -->
+            <path d="M340,172 Q385,166 420,180 Q452,194 476,218" stroke="#000" stroke-width="38" fill="none" stroke-linecap="round"/>
+            <path d="M340,172 Q385,166 420,180 Q452,194 476,218" stroke="#1428a0" stroke-width="30" fill="none" stroke-linecap="round"/>
+
+            <!-- === LEGS — Spider-Verse bold === -->
+            <!-- Left leg -->
+            <path d="M210,316 Q185,355 162,380 Q148,394 140,400" stroke="#000" stroke-width="42" fill="none" stroke-linecap="round"/>
+            <path d="M210,316 Q185,355 162,380 Q148,394 140,400" stroke="#1428a0" stroke-width="34" fill="none" stroke-linecap="round"/>
+            <!-- Right leg -->
+            <path d="M294,316 Q320,355 342,380 Q356,394 364,400" stroke="#000" stroke-width="42" fill="none" stroke-linecap="round"/>
+            <path d="M294,316 Q320,355 342,380 Q356,394 364,400" stroke="#dd0020" stroke-width="34" fill="none" stroke-linecap="round"/>
+          </svg>
         </div>
 
-        <img class="wanted-photo"
-             src="spiderman.jpg"
-             alt="Wanted Spider-Man">
-
-        <div class="wanted-name">
-            SPIDER-MAN
-        </div>
+        <div class="wanted-name">NAMMA SPIDER</div>
 
         <div class="wanted-info">
-            IDENTITY: UNKNOWN<br>
-            LAST SEEN: NEW YORK CITY<br>
-            STATUS: AT LARGE
+            ALIAS: ARJUN NAYAK (SUSPECTED)<br>
+            LAST SEEN: SWINGING NEAR UB CITY TOWER, MG ROAD<br>
+            KNOWN HAUNTS: JAYANAGAR · BRIGADE ROAD · CUBBON PARK<br>
+            OCCUPATION: ALLEGEDLY A FOOD DELIVERY RIDER (SWIGGY)<br>
+            DISTINGUISHING MARKS: RED &amp; BLUE SUIT · "ನ" ON CHEST · WEB SHOOTERS<br>
+            SPEAKS: KANNADA, ENGLISH, TULU (UNCONFIRMED)<br>
+            STATUS: AT LARGE IN NAMMA NAGARA
         </div>
 
-        <div class="reward">
-            REWARD: $1,000,000
-        </div>
+        <div class="reward">REWARD: ₹10,00,00,000</div>
 
     </div>
 
 </section>
 
-<!-- TRAILER -->
+<!-- CITY SECTION -->
 
 <section class="trailer" id="trailer">
 
     <div class="reveal">
-
-        <div class="section-label">
-            THE NEXT CHAPTER
-        </div>
-
+        <div class="section-label">NAMMA NAGARA — THE NEXT CHAPTER</div>
         <h2 class="section-heading">
-            THE CITY<br>
-            NEEDS <span>HIM.</span>
+            THE CITY<br>NEEDS <span>HIM.</span>
         </h2>
 
         <div class="trailer-box">
+            <!-- Mini Namma Nagara cityscape inside trailer box -->
+            <svg class="city-bg" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="nightsky2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#05020c"/>
+                  <stop offset="100%" stop-color="#150a1f"/>
+                </linearGradient>
+              </defs>
+              <rect width="900" height="420" fill="url(#nightsky2)"/>
+              <rect x="0" y="250" width="60" height="170" fill="#1a0d2a"/>
+              <rect x="65" y="200" width="50" height="220" fill="#200e30"/>
+              <rect x="120" y="230" width="45" height="190" fill="#1a0d2a"/>
+              <rect x="170" y="180" width="70" height="240" fill="#250f35"/>
+              <rect x="245" y="210" width="55" height="210" fill="#1a0d2a"/>
+              <rect x="305" y="160" width="80" height="260" fill="#200e30"/>
+              <rect x="390" y="140" width="90" height="280" fill="#180b25"/>
+              <rect x="485" y="175" width="65" height="245" fill="#200e30"/>
+              <rect x="555" y="200" width="55" height="220" fill="#1a0d2a"/>
+              <rect x="615" y="155" width="75" height="265" fill="#250f35"/>
+              <rect x="695" y="190" width="60" height="230" fill="#1a0d2a"/>
+              <rect x="760" y="220" width="50" height="200" fill="#200e30"/>
+              <rect x="815" y="175" width="85" height="245" fill="#1a0d2a"/>
+              <rect x="175" y="195" width="10" height="7" fill="#f4a80066"/>
+              <rect x="310" y="175" width="12" height="8" fill="#f4a80077"/>
+              <rect x="330" y="190" width="12" height="8" fill="#ff183855"/>
+              <rect x="395" y="155" width="14" height="9" fill="#ff183844"/>
+              <rect x="415" y="170" width="14" height="9" fill="#f4a80088"/>
+              <rect x="435" y="155" width="14" height="9" fill="#ff183855"/>
+              <rect x="620" y="170" width="12" height="8" fill="#ff183855"/>
+              <rect x="640" y="185" width="12" height="8" fill="#f4a80077"/>
+              <rect x="170" y="178" width="70" height="2" fill="#ff1838" opacity=".5"/>
+              <rect x="390" y="138" width="90" height="2" fill="#ff1838" opacity=".6"/>
+              <rect x="615" y="153" width="75" height="2" fill="#ff1838" opacity=".5"/>
+              <rect x="0" y="400" width="900" height="20" fill="#0a0512"/>
+            </svg>
 
-            <button class="play-button"
-                    onclick="showTrailer()">
-                ▶
-            </button>
-
+            <button class="play-button" onclick="showTrailer()">▶</button>
         </div>
 
-        <p class="trailer-caption">
-            THE TRAILER IS COMING SOON
-        </p>
-
+        <p class="trailer-caption">NAMMA NAGARA — THE MOTION PICTURE · COMING SOON</p>
     </div>
 
 </section>
 
 <footer>
-    <h2>SPIDER<span>MAN.</span></h2>
-
-    <p>
-        WITH GREAT POWER COMES GREAT RESPONSIBILITY.
-    </p>
-
-    <p>
-        FAN-MADE CONCEPT WEBSITE • NOT AN OFFICIAL MARVEL WEBSITE
-    </p>
+    <h2>NAMMA<span>SPIDER.</span></h2>
+    <p>ನಮ್ಮ ನಗರ — ನಮ್ಮ ರಕ್ಷಕ &nbsp;|&nbsp; OUR CITY — OUR GUARDIAN</p>
+    <p>FAN-MADE CONCEPT · FICTIONAL BENGALURU UNIVERSE · NOT AN OFFICIAL MARVEL PRODUCTION</p>
 </footer>
 
 <script>
-
-/* RED WEB PARTICLES FOLLOW THE MOUSE */
 
 const canvas = document.getElementById("webCanvas");
 const ctx = canvas.getContext("2d");
@@ -751,7 +1304,6 @@ window.addEventListener("resize", resizeCanvas);
 window.addEventListener("mousemove", function(e) {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
-
     for (let i = 0; i < 3; i++) {
         particles.push({
             x: mouse.x,
@@ -763,45 +1315,27 @@ window.addEventListener("mousemove", function(e) {
 });
 
 function animateWeb() {
-
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     particles.forEach((p, i) => {
         p.life -= 0.018;
         p.y += 0.3;
-
-        if (p.life <= 0) {
-            particles.splice(i, 1);
-            return;
-        }
-
+        if (p.life <= 0) { particles.splice(i, 1); return; }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255,24,56,${p.life})`;
         ctx.fill();
     });
 
-    // Connect nearby particles
-
     for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
-
-            const a = particles[i];
-            const b = particles[j];
-
-            const distance = Math.hypot(
-                a.x - b.x,
-                a.y - b.y
-            );
-
-            if (distance < 100) {
+            const a = particles[i], b = particles[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 100) {
                 ctx.beginPath();
                 ctx.moveTo(a.x, a.y);
                 ctx.lineTo(b.x, b.y);
-
-                ctx.strokeStyle =
-                    `rgba(255,24,56,${(1-distance/100)*0.4})`;
-
+                ctx.strokeStyle = `rgba(255,24,56,${(1 - dist / 100) * 0.4})`;
                 ctx.stroke();
             }
         }
@@ -812,27 +1346,19 @@ function animateWeb() {
 
 animateWeb();
 
-/* SCROLL REVEAL */
-
 const observer = new IntersectionObserver(
     entries => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-            }
+            if (entry.isIntersecting) entry.target.classList.add("visible");
         });
     },
     { threshold: 0.15 }
 );
 
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-
-/* TRAILER BUTTON */
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
 function showTrailer() {
-    alert("THE SPIDER-MAN TRAILER IS COMING SOON! 🕷️");
+    alert("NAMMA SPIDER-MAN: RISE OF NAMMA NAGARA\nTrailer dropping on Ugadi 2050! 🕷️\nಬೆಂಗಳೂರು — ನಮ್ಮ ನಗರ, ನಮ್ಮ ರಕ್ಷಕ");
 }
 
 </script>

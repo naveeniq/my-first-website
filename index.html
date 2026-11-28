@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Website</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      background: #0d0d0d;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 span {
+      color: #e63535;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    .cards {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      width: 240px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #e63535;
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f0f0f0;
+    }
+
+    .card-desc {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: #666;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <h1>My <span>First</span> Website</h1>
+  <p class="subtitle">Choose a page to explore</p>
+
+  <div class="cards">
+    <a href="mustang_gt500.html" class="card">
+      <div class="card-icon">🐎</div>
+      <div class="card-title">Mustang GT500</div>
+      <div class="card-desc">Ford · Unleashed</div>
+    </a>
+
+    <a href="spiderman.html" class="card">
+      <div class="card-icon">🕷️</div>
+      <div class="card-title">Bengaluru Spiderman</div>
+      <div class="card-desc">The Experience</div>
+    </a>
+  </div>
+</body>
+</html>
